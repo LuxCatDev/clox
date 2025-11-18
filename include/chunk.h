@@ -1,0 +1,25 @@
+#ifndef clox_chunk_h
+#define clox_chunk_h
+
+#include "common.h"
+#include "value.h"
+#include <stdint.h>
+
+typedef enum {
+	OP_CONSTANT,
+  OP_RETURN,
+} op_code_t;
+
+typedef struct {
+	int count;
+	int capacity;
+  uint8_t* code;
+	value_array_t constants;
+} chunk_t;
+
+void initChunk(chunk_t* chunk);
+void freeChunk(chunk_t* chunk);
+void writeChunk(chunk_t* chunk, uint8_t byte);
+int addConstant(chunk_t* chunk, value_t value);
+
+#endif
