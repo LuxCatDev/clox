@@ -1,0 +1,24 @@
+---
+triple:          'x86_64-apple-darwin'
+binary-path:     'bin/test'
+relocations:
+  - { offset: 0x26, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x0, symBinAddr: 0x1000004C0, symSize: 0x8B }
+  - { offset: 0x48, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x0, symBinAddr: 0x1000004C0, symSize: 0x8B }
+  - { offset: 0x189, size: 0x8, addend: 0x0, symName: _initChunk, symObjAddr: 0x0, symBinAddr: 0x100000550, symSize: 0x50 }
+  - { offset: 0x1B9, size: 0x8, addend: 0x0, symName: _initChunk, symObjAddr: 0x0, symBinAddr: 0x100000550, symSize: 0x50 }
+  - { offset: 0x1DD, size: 0x8, addend: 0x0, symName: _freeChunk, symObjAddr: 0x50, symBinAddr: 0x1000005A0, symSize: 0x70 }
+  - { offset: 0x201, size: 0x8, addend: 0x0, symName: _writeChunk, symObjAddr: 0xC0, symBinAddr: 0x100000610, symSize: 0xF0 }
+  - { offset: 0x25D, size: 0x8, addend: 0x0, symName: _addConstant, symObjAddr: 0x1B0, symBinAddr: 0x100000700, symSize: 0x33 }
+  - { offset: 0x355, size: 0x8, addend: 0x0, symName: _reallocate, symObjAddr: 0x0, symBinAddr: 0x100000740, symSize: 0x6A }
+  - { offset: 0x371, size: 0x8, addend: 0x0, symName: _reallocate, symObjAddr: 0x0, symBinAddr: 0x100000740, symSize: 0x6A }
+  - { offset: 0x3FB, size: 0x8, addend: 0x0, symName: _initValueArray, symObjAddr: 0x0, symBinAddr: 0x1000007B0, symSize: 0x30 }
+  - { offset: 0x42D, size: 0x8, addend: 0x0, symName: _initValueArray, symObjAddr: 0x0, symBinAddr: 0x1000007B0, symSize: 0x30 }
+  - { offset: 0x451, size: 0x8, addend: 0x0, symName: _writeValueArray, symObjAddr: 0x30, symBinAddr: 0x1000007E0, symSize: 0xB0 }
+  - { offset: 0x49F, size: 0x8, addend: 0x0, symName: _freeValueArray, symObjAddr: 0xE0, symBinAddr: 0x100000890, symSize: 0x40 }
+  - { offset: 0x4C3, size: 0x8, addend: 0x0, symName: _printValue, symObjAddr: 0x120, symBinAddr: 0x1000008D0, symSize: 0x26 }
+  - { offset: 0x54D, size: 0x8, addend: 0x0, symName: _disassembleChunk, symObjAddr: 0x0, symBinAddr: 0x100000900, symSize: 0x50 }
+  - { offset: 0x56F, size: 0x8, addend: 0x0, symName: _disassembleChunk, symObjAddr: 0x0, symBinAddr: 0x100000900, symSize: 0x50 }
+  - { offset: 0x5BD, size: 0x8, addend: 0x0, symName: _disassembleInstruction, symObjAddr: 0x50, symBinAddr: 0x100000950, symSize: 0x100 }
+  - { offset: 0x601, size: 0x8, addend: 0x0, symName: _constantInstruction, symObjAddr: 0x150, symBinAddr: 0x100000A50, symSize: 0x70 }
+  - { offset: 0x653, size: 0x8, addend: 0x0, symName: _simpleInstruction, symObjAddr: 0x1C0, symBinAddr: 0x100000AC0, symSize: 0x2D }
+...

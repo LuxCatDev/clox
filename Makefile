@@ -1,5 +1,5 @@
 CC=gcc
-CFLAGS=-g -I include
+CFLAGS=-I include
 RM=rm -f
 
 run:
@@ -8,10 +8,15 @@ run:
 
 all: build
 
-build: main.o chunk.o memory.o debug.o
+build: main.o chunk.o memory.o debug.o value.o
 	echo "Building final code"
-	clang $(CFLAGS) build/main.o build/chunk.o build/memory.o build/debug.o  -o bin/build 
-	chmod +x build
+	clang $(CFLAGS) build/main.o build/chunk.o build/memory.o build/value.o build/debug.o -o bin/build 
+	chmod +x bin/build
+
+test: 
+	echo "Building test bin"
+	clang $(CFLAGS) src/main.c src/chunk.c src/memory.c src/value.c src/debug.c -o bin/test -gdwarf-4 
+	chmod +x bin/test
 
 main.o: src/main.c
 	echo "Compiling the main file"
@@ -24,6 +29,10 @@ chunk.o: src/chunk.c
 memory.o: src/memory.c
 	echo "Compiling memory.c file"
 	clang $(CFLAGS) -c src/memory.c -o build/memory.o
+
+value.o: src/value.c
+	echo "Compiling value.c file"
+	clang $(CFLAGS) -c src/value.c -o build/value.o
 
 debug.o: src/debug.c
 	echo "Compiling debug.c file"

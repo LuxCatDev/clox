@@ -2,6 +2,7 @@
 
 #include "../include/memory.h"
 #include "../include/value.h"
+#include <stdio.h>
 
 void initValueArray(value_array_t *array) {
 	array->values = NULL;
@@ -13,7 +14,7 @@ void writeValueArray(value_array_t* array, value_t value) {
   if (array->capacity < array->count + 1) {
     int oldCapacity = array->capacity;
     array->capacity = GROW_CAPACITY(oldCapacity);
-    array->values = GROW_ARRAY(value_array_t, array->values,
+    array->values = GROW_ARRAY(value_t, array->values,
                                oldCapacity, array->capacity);
   }
 
