@@ -8,9 +8,9 @@ run:
 
 all: build
 
-build: main.o chunk.o memory.o debug.o value.o
+build: main.o chunk.o memory.o debug.o value.o vm.o
 	echo "Building final code"
-	clang $(CFLAGS) build/main.o build/chunk.o build/memory.o build/value.o build/debug.o -o bin/build 
+	clang $(CFLAGS) build/main.o build/chunk.o build/memory.o build/value.o build/debug.o build/vm.o -o bin/build 
 	chmod +x bin/build
 
 test: 
@@ -38,6 +38,10 @@ debug.o: src/debug.c
 	echo "Compiling debug.c file"
 	clang $(CFLAGS) -c src/debug.c -o build/debug.o
 
+vm.o: src/vm.c
+	echo "Compiling vm.c file"
+	clang $(CFLAGS) -c src/vm.c -o build/vm.o
+
 clean:
 	echo "Cleaning"
-	rm build/main.o build/chunk.o build/debug.o build/memory.o bin/build
+	rm build/main.o build/chunk.o build/debug.o build/memory.o build/vm.o bin/build
