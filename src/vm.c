@@ -51,7 +51,6 @@ static interpret_result_t run() {
     case OP_NEGATE:
       push(-pop());
       break;
-      break;
     case OP_RETURN: {
       return INTERPRET_OK;
     }
@@ -70,6 +69,11 @@ interpret_result_t interpret(chunk_t *chunk) {
   vm.chunk = chunk;
   vm.ip = vm.chunk->code;
   return run();
+}
+
+interpret_result_t interpret(const char* source) {
+	compile(source);
+	return INTERPRET_OK;
 }
 
 void freeVM() {}
