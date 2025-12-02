@@ -1,6 +1,7 @@
 #include "../include/vm.h"
 #include "../include/common.h"
 #include "../include/debug.h"
+#include "../include/compiler.h"
 #include <stdint.h>
 #include <stdio.h>
 
@@ -65,15 +66,28 @@ static void resetStack() { vm.stackTop = vm.stack; }
 
 void initVM() { resetStack(); }
 
-interpret_result_t interpret(chunk_t *chunk) {
+/* interpret_result_t interpret(chunk_t *chunk) {
   vm.chunk = chunk;
   vm.ip = vm.chunk->code;
   return run();
-}
+} */
 
 interpret_result_t interpret(const char* source) {
-	compile(source);
-	return INTERPRET_OK;
+	chunk_t chunk;
+	initChunk(&chunk);
+
+	if (!compile(source, &chunk)) {
+		freeChunk(&chunk);
+		return INTERPRET_COMPILE_ERROR;
+	}
+
+	vm.chunk = &chunk;
+		vm.ip = vm.chunk->code;
+
+	interpret_result_t result = run();
+
+	freeChunk(&chunk);
+	return result;
 }
 
 void freeVM() {}

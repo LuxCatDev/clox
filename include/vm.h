@@ -21,7 +21,7 @@ typedef enum {
 } interpret_result_t;
 
 void initVM();
-interpret_result_t interpret(chunk_t *chunk);
+// interpret_result_t interpret(chunk_t *chunk);
 interpret_result_t interpret(const char *source);
 void freeVM();
 void push(value_t value);
